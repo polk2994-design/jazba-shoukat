@@ -1,0 +1,92 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleFor My Love JAZBA 💖title
+    style
+        body { margin 0; height 100vh; display flex; justify-content center; align-items center; background linear-gradient(135deg, #ff758c, #ff7eb3); font-family 'Segoe UI', sans-serif; color white; text-align center; overflow hidden; }
+        .card { background rgba(255,255,255,0.2); backdrop-filter blur(15px); padding 30px; border-radius 30px; width 85%; max-width 350px; box-shadow 0 20px 50px rgba(0,0,0,0.2); border 2px solid rgba(255,255,255,0.3); position relative; z-index 10; }
+        .cat img { width 150px; border-radius 20px; margin-bottom 15px; box-shadow 0 10px 20px rgba(0,0,0,0.1); }
+        h2 { font-size 26px; margin-bottom 20px; text-shadow 2px 2px 4px rgba(0,0,0,0.2); }
+        .btn-container { position relative; height 160px; margin-top 20px; }
+        button { border none; cursor pointer; font-weight bold; transition all 0.3s ease; position absolute; }
+        #yesBtn { background #ffffff; color #ff4e8b; padding 15px 35px; border-radius 50px; font-size 18px; left 50%; transform translateX(-50%); z-index 100; box-shadow 0 5px 15px rgba(0,0,0,0.1); }
+        #noBtn { background #ff4b4b; color white; padding 10px 20px; border-radius 50px; font-size 14px; top 90px; left 50%; transform translateX(-50%); }
+        .confetti { position fixed; width 10px; height 10px; animation fall 3s linear forwards; z-index 1; }
+        @keyframes fall { from { transform translateY(-10vh) rotate(0deg); } to { transform translateY(110vh) rotate(720deg); } }
+    style
+head
+body
+
+    div class=card id=mainCard
+        div class=cat
+            img src=httpsmedia.giphy.commediav1.Y2lkPTc5MGI3NjExOHpueGZ3YTM1ZzR3eHloZzZ4eXF4eXF4eXF4eXF4eXF4eXF4JnB2PTEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWcMDJ9Ibh3vUzqaCxLY3giphy.gif alt=Cute Cat
+        div
+        h2 id=questionWill you be my Valentine, JAZBA 💖h2
+        
+        div class=btn-container
+            button id=yesBtn❤️ YESbutton
+            button id=noBtnNobutton
+        div
+    div
+
+    audio id=bgMusic loop
+        source src=httpswww.chosic.comwp-contentuploads202104Warm-Light.mp3 type=audiompeg
+    audio
+
+    script
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const music = document.getElementById('bgMusic');
+        let scale = 1;
+
+         Music starts on first interaction
+        document.body.addEventListener('click', () = { 
+            music.play().catch(e = console.log(Audio play blocked)); 
+        }, { once true });
+
+         The No button logic
+        function moveNo() {
+            const x = Math.random()  (window.innerWidth - 120);
+            const y = Math.random()  (window.innerHeight - 60);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+             Make YES button bigger
+            scale += 0.4;
+            yesBtn.style.transform = translateX(-50%) scale(${scale});
+        }
+
+        noBtn.addEventListener('mouseover', moveNo);
+        noBtn.addEventListener('touchstart', moveNo);  For mobile users
+
+         The Yes button final surprise
+        yesBtn.addEventListener('click', () = {
+            document.getElementById('mainCard').innerHTML = `
+                h1 style=font-size 2.5em; margin-bottom 10px;YAY! 💖h1
+                p style=font-size 1.2em;I'm the luckiest person in the world! I love you, JAZBA! 🥰p
+                img src=httpsmedia.giphy.commediav1.Y2lkPTc5MGI3NjExbmZpZzZueXNueXNueXNueXNueXNueXNueXNueXNueXNueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9ZwKztT2c4u8mYYUiMKdJgiphy.gif width=180 style=margin 20px 0;
+                br
+                button onclick=window.open('httpswa.metext=I%20Love%20You%20Too!%20I%20Accept!%20💍💖') 
+                style=positionstatic; background#25D366; colorwhite; padding 15px 25px; border-radius 50px; font-size 16px; bordernone; cursorpointer; font-weightbold;
+                Send me a WhatsApp! 📱
+                button
+            `;
+            startConfetti();
+        });
+
+        function startConfetti() {
+            for (let i = 0; i  100; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random()  100 + 'vw';
+                c.style.background = ['#fff','#ffd1e3','#ff4e8b'][Math.floor(Math.random()3)];
+                c.style.animationDuration = (Math.random()2+1)+'s';
+                document.body.appendChild(c);
+            }
+        }
+    script
+body
+html
